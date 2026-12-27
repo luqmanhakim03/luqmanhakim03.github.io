@@ -64,6 +64,11 @@ html :is(.ar,.go2){width:46px;height:46px}html :is(.ar,.go2) svg{width:19px}html
 html .soft i{width:min(100%,104px)}html .apps i{width:min(100%,84px)}html .play svg{width:clamp(52px,5.6vw,72px);padding:clamp(16px,1.75vw,22px)}
 @media(max-width:620px){html .stage{height:206px}html .disc{height:46px}html :is(.ar,.go2,.pusing .ar){width:40px;height:40px}html :is(.ar,.go2) svg{width:17px}html .lnk svg{width:17px}
 html .soft i{width:min(100%,72px)}html .soft ul{gap:14px 8px}html .soft li{font-size:14px}html .apps i{width:min(100%,60px)}html .apps a{font-size:clamp(11.5px,3.4vw,13.5px)}html .pusing{height:184px}html .pusing .glow{width:66%}html .scr .pp{width:40px;height:40px}}
+/* poster saiz penuh */
+.penuh{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#08080cf5;color:#0b0b10;overscroll-behavior:contain}.penuh::backdrop{background:none}html:has(.penuh){overflow:hidden}
+.penuh>div{width:100%;height:100%;overflow:auto;display:grid;place-items:center}.penuh img{display:block;width:auto;height:auto;max-width:100%;max-height:100vh;max-height:100dvh;cursor:zoom-in}.penuh .dekat{place-items:start}.penuh .dekat img{max-width:none;max-height:none;width:max(210vw,1100px);cursor:zoom-out}
+@media(min-width:900px){.penuh .dekat{justify-items:center}.penuh .dekat img{width:min(1500px,96vw)}}
+.tutup{position:fixed;right:16px;top:calc(14px + env(safe-area-inset-top,0px));width:44px;height:44px;display:grid;place-items:center;border-radius:50% 47% 51% 48%/48% 51% 47% 50%;background:#f6f2e9;box-shadow:inset 0 0 0 2.5px #0b0b10,0 0 0 3px #f6f2e9;transition:scale .25s}.tutup:active{scale:.9}.tutup svg{width:18px;fill:none;stroke:#0b0b10;stroke-width:2.6;stroke-linecap:round}
 /* tentang saya */
 .box.kenal{padding:0;overflow:hidden;--c:var(--game)}.kenal .muka{display:block;width:100%;height:auto;aspect-ratio:2.7;object-fit:cover;object-position:50% 12%}@media(min-width:861px){.box.kenal{display:grid;grid-template-columns:.58fr 1fr}.kenal .muka{height:0;min-height:100%;aspect-ratio:auto;object-position:42% 0}}.kenal>div{position:relative;overflow:hidden}.kenal h2,.kenal .kod{margin-inline:clamp(20px,3vw,40px)}.kenal h2{position:relative;z-index:6;margin-top:28px;pointer-events:none}
 .pusing{position:relative;height:clamp(250px,24vw,310px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.pusing.drag{cursor:grabbing}.pusing .glow{width:min(400px,80%);top:50%}.pusing .kata{position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*.4);margin:calc(var(--w)*-.2) calc(var(--w)*-.5);padding:0;border:0;background:none 0 0/600% 600%;cursor:inherit;will-change:transform}.pusing .kata:focus-visible{outline:3px solid #fff;outline-offset:-14px;border-radius:20px}.pusing .ar{top:auto;bottom:-24px;right:max(16px,calc(50% - 190px));border:0;color:#fff;cursor:pointer}.pusing .ar.l{right:auto;left:max(16px,calc(50% - 190px))}.tik{display:flex;justify-content:center;gap:8px;height:46px;align-items:center}.tik i{width:9px;height:9px;border-radius:5px;background:var(--line);transition:width .25s,background .25s}.tik .on{width:26px;background:var(--c)}
@@ -147,7 +152,7 @@ const CATS={
  'game-3d':{n:'3D Games',o:'3D game',c:'game',img:'hamdan-s0',a:'Play game'},
  'modeling-3d':{n:'3D Modeling',o:'3D modeling',c:'model',img:'m2-0',a:'Download model'},
  'video':{n:'Videos',o:'Video',c:'video',img:'v1',a:'Watch on YouTube'},
- 'poster':{n:'Posters',o:'Poster',c:'poster',img:'p0',a:'View full size'},
+ 'poster':{n:'Posters',o:'Poster',c:'poster',img:'p-smash',a:'View full size'},
  'website':{n:'Websites',o:'Website',c:'web',img:'w0',a:'Visit website'}};
 /* id = nama di link, k = kategori, f = gambar dalam folder img, s = jenis video, sh = tajuk gambar tambahan game */
 const WORKS=[
@@ -167,9 +172,7 @@ const WORKS=[
  {id:'diam',k:'video',s:'Short film',f:'film-diam',v:'diam',t:'DIAM',l:'8:11',r:'Producer, video editor, extra',u:'Premiere Pro',p:'On the outside, Aiman seems fine: he laughs, he chats, he lives like everyone else. But he keeps everything to himself, until a friend reminds him that every problem has a solution. Group project.',n:'This film contains scenes of depression, bullying and attempted self-harm.'},
  {id:'minit-terakhir',k:'video',s:'Short film',f:'film-minit',v:'minit-terakhir',t:'Minit Terakhir',l:'4:44',r:'Writer, actor',p:'Aqil is so absorbed in gaming that he misses his alarm, his classes and his assignments. Only when his groupmates report him to their lecturer does he realise that lost time never comes back. Group project, with Malay and English subtitles.'},
  {id:'disoriented',k:'video',s:'Short film',f:'film-dis',v:'disoriented',t:'Disoriented',l:'1:28',r:'Scriptwriter, director, actor',u:'Premiere Pro',p:'A man wakes up, sees that it is past 8 o’clock, and rushes to get ready. He runs all the way out of the building before realising that something is not right.'},
- {id:'pesta-kopi',k:'poster',f:'p0',t:'Pesta Kopi',ex:1,p:'A poster for a weekend coffee market.',n:'This is a temporary sample. Final posters will be added soon.'},
- {id:'malam-tayangan',k:'poster',f:'p1',t:'Malam Tayangan',ex:1,p:'A poster for a student short film screening.',n:'This is a temporary sample. Final posters will be added soon.'},
- {id:'main-dulu',k:'poster',f:'p2',t:'Main Dulu',ex:1,p:'A poster for a student game showcase.',n:'This is a temporary sample. Final posters will be added soon.'},
+ {id:'smash-up-champion',k:'poster',f:'p-smash',t:'Smash Up Champion',p:'A poster for a table tennis tournament. Torn paper, brush strokes and bold red and blue give it the energy of a match.'},
  {id:'manz-store-games',k:'website',f:'w-manz',ph:3,link:'https://manzstoregames.up.railway.app',t:'Manz Store Games',y:2026,r:'Owner, website designer and builder',u:'Claude, Railway',p:'An online top-up store for Mobile Legends, PUBG Mobile, Free Fire, Roblox and VALORANT. Customers choose a game, enter their ID, pay with DuitNow QR and track their own orders. Registered customers can collect tokens for lower prices.'}];
 
 /* ---------- PAPARAN ---------- */
@@ -222,6 +225,7 @@ function list(h){$('work').innerHTML=tabs(h)+(h=='semua'?keys:[h]).map(section).
 function mid(){const d=document.querySelector('.tabs>div'),a=d&&d.querySelector('.on');if(a)d.scrollLeft+=a.getBoundingClientRect().left+a.offsetWidth/2-d.getBoundingClientRect().left-d.clientWidth/2}
 const hd=document.querySelector('header'),stick=()=>hd.classList.toggle('st',scrollY>8);addEventListener('scroll',stick,{passive:true});
 document.addEventListener('click',e=>{const a=e.target.closest('header a,.tabs a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.hash!=(location.hash||'#home'))return;const t=a.hash=='#tentang'||a.hash=='#contact'?$(a.hash.slice(1)):0,m=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';e.preventDefault();t?t.scrollIntoView({behavior:m}):scrollTo({top:0,behavior:m})});
+const besar=w=>{const d=document.createElement('dialog');d.className='penuh';d.setAttribute('aria-label',w.t);d.innerHTML=`<div>${img(w.f,w.t)}</div><button class="tutup" aria-label="Close" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>`;const k=d.firstChild;d.onclick=e=>{if(e.target.tagName!='IMG')return d.close();const r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;k.classList.toggle('dekat');k.scrollTo(k.scrollWidth*x-k.clientWidth/2,k.scrollHeight*y-k.clientHeight/2)};const tutup=()=>d.close();addEventListener('hashchange',tutup);d.onclose=()=>{removeEventListener('hashchange',tutup);d.remove()};document.body.append(d);d.showModal()};
 let cur,md,ag;const sh=m=>cur.f+(ag&&'-'+ag)+'-'+m,pre=()=>{for(const m of['kosong','warna','render'])new Image().src=`img/${sh(m)}.jpg`},swap=(k,b)=>{document.querySelector('.bl img').src=`img/${sh(md)}.jpg`;for(const x of document.querySelectorAll(`[data-${k}]`))x.setAttribute('aria-pressed',x==b);pre()};
 function one(w){
  cur=w;at[SUBS[w.k]?w.s:CATS[w.k].n]=WORKS.filter(x=>x.k==w.k&&x.s==w.s).indexOf(w);md='render';ag=w.a?Object.keys(w.a)[0]:'';const C=CATS[w.k],a=WORKS.filter(x=>x.k==w.k),n=a[(a.indexOf(w)+1)%a.length],tall=w.k=='poster'||w.s=='Short video';
@@ -266,7 +270,7 @@ document.addEventListener('click',e=>{
  else if(b=q('[data-m]')){md=b.dataset.m;swap('m',b)}
  else if(b=q('[data-a]')){ag=b.dataset.a;swap('a',b)}
  else if(q('#play')){const v=document.createElement('video');Object.assign(v,{src:`video/${cur.v}.mp4`,poster:`img/${cur.f}0.jpg`,controls:true,playsInline:true});v.setAttribute('aria-label',cur.t);v.onerror=()=>$('msg').textContent='This video could not be played. Please refresh the page.';q('#play').parentNode.replaceChildren(v);v.play().catch(()=>{});v.focus({preventScroll:true})}
- else if(q('#act'))$('msg').textContent='This is a sample.';
+ else if(q('#act')||cur&&cur.k=='poster'&&q('.vis img'))besar(cur);
  else if((b=q('a[href^="#"]'))&&b.hash==location.hash){e.preventDefault();route()}});
 route();from=WORKS.some(w=>w.id==location.hash.slice(1))?location.hash.slice(1):null;
 
